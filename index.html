@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>G. Studio — Interactive Web Apps & Direct-Booking Systems</title>
+  <meta name="description" content="G. Studio — Founded by Geoff G. Mobile-first interactive web apps and direct-booking systems launched in 3–5 days." />
+  <meta name="color-scheme" content="light" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN + Proper Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'forest-dark': '#0D1B16',
+            paper: '#EAE6DF',
+            obsidian: '#141414',
+            muted: '#525252',
+            accent: '#F21D44',
+            crimson: '#D11538',
+            verified: '#166534',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --clr-forest: #0D1B16;
+      --clr-paper: #EAE6DF;
+      --clr-ink: #141414;
+      --clr-muted: #525252;
+      --clr-accent: #F21D44;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background-color: var(--clr-paper);
+      color: var(--clr-ink);
+      scroll-padding-top: 76px;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--clr-paper);
+      color: var(--clr-ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Analog Film Grain Overlay */
+    .filmgrain-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      opacity: 0.055;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Scoped Swiss 1px Architectural Gridlines */
+    .grid-dark {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .grid-light {
+      background-image:
+        linear-gradient(rgba(20, 20, 20, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20, 20, 20, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Textured Art-Poster Card */
+    .poster-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .poster-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.65;
+    }
+
+    .poster-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.48) 100%);
+    }
+
+    .poster-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .poster-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 24px 48px rgba(10, 12, 11, 0.28);
+    }
+
+    /* Color Swatch Dots */
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .swatch-light {
+      border-color: rgba(20, 20, 20, 0.2);
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-el.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-el {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .poster-card:hover {
+        transform: none;
+      }
+    }
+
+    /* Floating Bottom Dock (Fits 390px Mobile AND 1440px Laptop!) */
+    #bottom-dock {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      max-width: calc(100vw - 20px);
+      background: rgba(16, 18, 17, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+
+    #bottom-dock .dock-link {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    #bottom-dock .dock-link.active,
+    #bottom-dock .dock-link:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    #bottom-dock .dock-cta {
+      background: #ffffff;
+      color: #141414;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    #bottom-dock .dock-cta:hover,
+    #bottom-dock .dock-cta.active {
+      background: var(--clr-accent);
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      #bottom-dock {
+        gap: 6px;
+        padding: 7px 8px;
+      }
+      #bottom-dock .dock-link,
+      #bottom-dock .dock-cta {
+        font-size: 13px;
+        padding: 9px 15px;
+      }
+    }
+
+    /* Sticky Left-Rail Chapter Index (Desktop 1280px+) */
+    #left-rail {
+      position: fixed;
+      top: 50%;
+      left: 22px;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 1360px) {
+      #left-rail {
+        display: flex;
+      }
+    }
+
+    #left-rail a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(120, 120, 120, 0.78);
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    #left-rail a.active {
+      color: var(--clr-accent);
+      font-weight: 600;
+      transform: translateX(4px);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: rgba(20, 20, 20, 0.16);
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #F21D44;
+      border: 3px solid #EAE6DF;
+      box-shadow: 0 3px 10px rgba(242, 29, 68, 0.45);
+      cursor: pointer;
+    }
+
+    /* Focus visibility */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #F21D44;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="selection:bg-accent selection:text-white">
+
+  <!-- Global Film Grain -->
+  <div aria-hidden="true" class="filmgrain-overlay"></div>
+
+  <!-- Minimal Sticky Top Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-forest-dark/90 backdrop-blur-md border-b border-white/10 text-paper">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <a href="#hero" class="font-serif text-2xl font-semibold tracking-tight text-white">G. Studio</a>
+      <div class="flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-wider text-paper/85">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+        <span>AVAILABLE</span>
+        <span class="hidden sm:inline text-white/40">•</span>
+        <span class="hidden sm:inline">3–5 DAY LAUNCH</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Left Rail (Desktop 1360px+) -->
+  <nav id="left-rail" aria-label="Chapter index">
+    <a href="#hero" data-section="hero" class="active">01. STATEMENT</a>
+    <a href="#flagships" data-section="flagships">02. FLAGSHIPS</a>
+    <a href="#archive" data-section="archive">03. ARCHIVE</a>
+    <a href="#maths" data-section="maths">04. THE MATHS</a>
+    <a href="#process" data-section="process">05. PROCESS</a>
+    <a href="#launch" data-section="launch">06. LAUNCH</a>
+  </nav>
+
+  <!-- SECTION 01: DARK FOREST-OBSIDIAN HERO -->
+  <section id="hero" class="relative bg-forest-dark text-paper grid-dark pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+    <!-- Parallax Ambient Ember Glow -->
+    <div id="hero-glow" aria-hidden="true" class="pointer-events-none absolute -top-24 right-[-10%] w-[420px] h-[420px] sm:w-[620px] sm:h-[620px] rounded-full opacity-30 blur-3xl" style="background: radial-gradient(circle, #F21D44 0%, #1F6B45 48%, transparent 72%);"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10">
+      <div class="flex justify-between items-center font-mono text-[11px] tracking-widest text-white/45 mb-10 border-b border-white/10 pb-3">
+        <span>©2026 • G. STUDIO</span>
+        <span>01 / STATEMENT</span>
+      </div>
+
+      <div id="hero-copy" class="max-w-4xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-white/60 mb-5">
+          Interactive Web Apps &amp; Direct-Booking Systems
+        </p>
+        <h1 class="font-sans font-extrabold text-[2.6rem] sm:text-6xl lg:text-7xl leading-[0.98] tracking-[-0.04em] text-white">
+          Stop renting generic <span class="text-accent">templates.</span>
+        </h1>
+        <p class="font-serif italic text-2xl sm:text-4xl text-paper/90 mt-5 leading-snug max-w-2xl">
+          Build live systems your clients <span class="text-accent font-semibold">feel</span>—and use every day.
+        </p>
+        <p class="font-sans text-sm sm:text-base text-white/70 mt-5 max-w-xl leading-relaxed">
+          I replace messy spreadsheets, chaotic DMs, and outdated PDFs with fast, mobile-first web apps—audited at 390px &amp; 1440px and launched in 3–5 days.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <button id="btn-book-launch" type="button" class="inline-flex items-center justify-center bg-accent hover:bg-crimson text-white font-sans font-bold text-sm sm:text-base px-7 py-3.5 min-h-[48px] rounded-full shadow-lg shadow-accent/30 transition">
+            Book 3–5 Day Launch →
+          </button>
+          <button id="btn-test-live" type="button" class="inline-flex items-center justify-center border border-white/30 hover:border-accent hover:text-accent text-white font-mono text-xs uppercase tracking-[0.14em] px-6 py-3.5 min-h-[48px] rounded-full transition">
+            Explore 3 Flagship Demos ↓
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated Scroll Stat Strip -->
+      <div id="hero-counters" class="mt-16 sm:mt-20 pt-8 border-t border-white/15 grid grid-cols-3 gap-4 sm:gap-10 max-w-3xl">
+        <div>
+          <div class="font-sans font-extrabold text-3xl sm:text-5xl tracking-tight text-white">
+            <span class="counter-num" data-target="10" data-suffix="">0</span>
+          </div>
+          <p class="font-serif italic text-sm sm:text-lg text-white/70 mt-1">Live Interactive Builds</p>
+        </div>
+        <div>
+          <div class="font-sans font-extrabold text-3xl sm:text-5xl tracking-tight text-white">
+            <span class="counter-num" data-target="5" data-prefix="3–" data-suffix="">0</span>
+          </div>
+          <p class="font-serif italic text-sm sm:text-lg text-white/70 mt-1">Days to Custom Launch</p>
+        </div>
+        <div>
+          <div class="font-sans font-extrabold text-3xl sm:text-5xl tracking-tight text-white">
+            <span class="counter-num" data-target="48" data-suffix="h">0</span>
+          </div>
+          <p class="font-serif italic text-sm sm:text-lg text-white/70 mt-1">To First Working Preview</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN EDITORIAL PAPER CANVAS -->
+  <main class="grid-light pb-36">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10">
+
+      <!-- SECTION 02: TOP 3 FLAGSHIP POSTER CARDS -->
+      <section id="flagships" class="pt-20 sm:pt-28 reveal-el" aria-labelledby="flagships-title">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-obsidian/15 pb-5 mb-10 gap-3">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted">02 / Flagship Case Studies</span>
+            <h2 id="flagships-title" class="font-sans font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] text-obsidian mt-2">
+              Three builds. <span class="font-serif italic font-normal text-accent">Zero templates.</span>
+            </h2>
+          </div>
+          <p class="font-sans text-sm text-muted max-w-xs">
+            Every flagship passes the 20-second scan test and ships with a working interactive demo.
+          </p>
+        </div>
+
+        <div id="flagship-grid" class="grid gap-7 lg:grid-cols-3">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 03: 7-PROJECT FILTERABLE ARCHIVE -->
+      <section id="archive" class="pt-24 sm:pt-32 reveal-el" aria-labelledby="archive-title">
+        <div class="border-b border-obsidian/15 pb-5 mb-8">
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted">03 / Industry Archive</span>
+          <h2 id="archive-title" class="font-sans font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] text-obsidian mt-2">
+            Seven more <span class="font-serif italic font-normal">interactive worlds.</span>
+          </h2>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-9">
+          <div id="archive-tabs" role="tablist" aria-label="Project categories" class="flex flex-wrap gap-2">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="archive-tab bg-obsidian text-white font-sans font-semibold text-xs sm:text-sm px-4 py-2.5 min-h-[44px] rounded-full transition">All (7)</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Service SaaS" class="archive-tab bg-white/80 text-obsidian border border-obsidian/15 hover:border-obsidian font-sans font-semibold text-xs sm:text-sm px-4 py-2.5 min-h-[44px] rounded-full transition">Service SaaS</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Resorts & Rentals" class="archive-tab bg-white/80 text-obsidian border border-obsidian/15 hover:border-obsidian font-sans font-semibold text-xs sm:text-sm px-4 py-2.5 min-h-[44px] rounded-full transition">Resorts &amp; Rentals</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="LGU & Civic" class="archive-tab bg-white/80 text-obsidian border border-obsidian/15 hover:border-obsidian font-sans font-semibold text-xs sm:text-sm px-4 py-2.5 min-h-[44px] rounded-full transition">LGU &amp; Civic</button>
+          </div>
+
+          <div class="flex items-center gap-2 w-full md:w-72">
+            <input id="archive-search" type="search" aria-label="Search archive projects" placeholder="Search niche or build..." class="w-full bg-white border border-obsidian/15 rounded-full px-4 py-2.5 min-h-[44px] text-sm font-sans placeholder:text-muted/70" />
+            <button id="reset-search" type="button" class="hidden font-mono text-xs font-semibold text-accent underline px-2 min-h-[44px]">Reset</button>
+          </div>
+        </div>
+
+        <div id="archive-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+          <!-- Injected by JS -->
+        </div>
+
+        <div id="empty-search-message" class="hidden bg-white border border-obsidian/15 rounded-2xl p-10 text-center mt-6">
+          <p class="font-serif italic text-2xl text-obsidian mb-3">No builds matched that filter.</p>
+          <button id="empty-reset" type="button" class="bg-obsidian text-white font-sans font-semibold text-sm px-6 py-2.5 min-h-[44px] rounded-full hover:bg-accent transition">Reset All Filters</button>
+        </div>
+      </section>
+
+      <!-- SECTION 04: INTERACTIVE "DO THE MATHS" ROI SLIDER + SVG CHART -->
+      <section id="maths" class="pt-24 sm:pt-32 reveal-el" aria-labelledby="maths-title">
+        <div class="bg-[#F5F2EC] border border-obsidian/15 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted">04 / The Maths</span>
+          <h2 id="maths-title" class="font-sans font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] text-obsidian mt-2">
+            Do the maths on <span class="text-accent">manual chaos.</span>
+          </h2>
+          <p class="font-serif italic text-xl sm:text-2xl text-muted mt-3 max-w-2xl">
+            Every month of 15% OTA fees or spreadsheet mistakes is rent. A custom web app is equity.
+          </p>
+
+          <!-- Interactive Slider Control -->
+          <div class="mt-8 bg-white border border-obsidian/10 rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <label for="roi-slider" class="font-sans font-semibold text-sm text-obsidian">
+                Estimated monthly OTA fees or wasted admin cost:
+              </label>
+              <span id="slider-readout" class="font-mono font-semibold text-xl text-accent">$550 / mo</span>
+            </div>
+            <input id="roi-slider" type="range" min="150" max="1500" step="25" value="550" class="w-full" />
+            <div class="flex justify-between font-mono text-[11px] text-muted mt-2">
+              <span>$150/mo</span>
+              <span>$825/mo</span>
+              <span>$1,500/mo</span>
+            </div>
+          </div>
+
+          <!-- Animated Dual-Line SVG Chart -->
+          <div class="mt-6 bg-white border border-obsidian/10 rounded-2xl p-4 sm:p-6">
+            <div class="flex flex-wrap items-center gap-5 font-mono text-xs mb-3">
+              <span class="flex items-center gap-2"><span class="w-3 h-1 bg-accent inline-block rounded"></span> Cumulative 12-Mo Losses</span>
+              <span class="flex items-center gap-2"><span class="w-3 h-1 bg-obsidian inline-block rounded"></span> One-Time G. Studio Launch ($1,200 Demo Est.)</span>
+            </div>
+            <svg id="roi-chart" viewBox="0 0 680 260" class="w-full h-56 sm:h-64 overflow-visible" role="img" aria-label="12-month savings comparison chart"></svg>
+          </div>
+
+          <!-- Live Numbers -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+            <div class="bg-white border border-obsidian/10 rounded-2xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-muted">12-Month Bleeding Cost</p>
+              <p id="fees-yearly" class="font-mono font-semibold text-2xl sm:text-3xl text-accent mt-1">$6,600</p>
+            </div>
+            <div class="bg-white border border-obsidian/10 rounded-2xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-muted">One-Time Build Est.</p>
+              <p id="studio-onetime" class="font-mono font-semibold text-2xl sm:text-3xl text-obsidian mt-1">$1,200</p>
+            </div>
+            <div class="bg-obsidian text-white rounded-2xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-white/65">Est. Year-1 Net Savings</p>
+              <p id="roi-saving" class="font-mono font-semibold text-2xl sm:text-3xl text-[#4ADE80] mt-1">$5,400</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: 4-STEP RIGOR PROCESS -->
+      <section id="process" class="pt-24 sm:pt-32 reveal-el" aria-labelledby="process-title">
+        <div class="border-b border-obsidian/15 pb-5 mb-10">
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted">05 / Studio Process</span>
+          <h2 id="process-title" class="font-sans font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] text-obsidian mt-2">
+            Four steps. <span class="font-serif italic font-normal">Three to five days.</span>
+          </h2>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="bg-white border border-obsidian/12 rounded-2xl p-6">
+            <span class="font-mono text-xs text-accent font-semibold">STEP 01</span>
+            <h3 class="font-sans font-bold text-lg text-obsidian mt-2">Style Lock &amp; Scope</h3>
+            <p class="font-sans text-sm text-muted mt-2 leading-relaxed">We lock your palette, fonts, rates, and core conversion flow in one clear 1-page brief.</p>
+          </div>
+          <div class="bg-white border border-obsidian/12 rounded-2xl p-6">
+            <span class="font-mono text-xs text-accent font-semibold">STEP 02</span>
+            <h3 class="font-sans font-bold text-lg text-obsidian mt-2">Interactive Build</h3>
+            <p class="font-sans text-sm text-muted mt-2 leading-relaxed">Working calculators, booking engines, filters, and print/PDF tools—zero static mockups.</p>
+          </div>
+          <div class="bg-white border border-obsidian/12 rounded-2xl p-6">
+            <span class="font-mono text-xs text-accent font-semibold">STEP 03</span>
+            <h3 class="font-sans font-bold text-lg text-obsidian mt-2">Dual-Device QA</h3>
+            <p class="font-sans text-sm text-muted mt-2 leading-relaxed">Audited at 390px mobile and 1440px laptop for WCAG AA contrast, tap targets, and edge states.</p>
+          </div>
+          <div class="bg-white border border-obsidian/12 rounded-2xl p-6">
+            <span class="font-mono text-xs text-accent font-semibold">STEP 04</span>
+            <h3 class="font-sans font-bold text-lg text-obsidian mt-2">Live Launch</h3>
+            <p class="font-sans text-sm text-muted mt-2 leading-relaxed">Deployed clean and fast on your domain or zero-fee hosting with full code ownership.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: LAUNCH SCOPE BUILDER -->
+      <section id="launch" class="pt-24 sm:pt-32 reveal-el" aria-labelledby="launch-title">
+        <div class="max-w-3xl mx-auto bg-forest-dark text-paper grid-dark rounded-3xl p-7 sm:p-11 border border-white/15 shadow-xl">
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-white/60">06 / Book Custom Launch</span>
+          <h2 id="launch-title" class="font-sans font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] text-white mt-2">
+            Ready to build something clients <span class="text-accent">remember?</span>
+          </h2>
+          <p class="font-serif italic text-xl text-paper/80 mt-3">
+            Generate a clean project brief below—copies straight to your clipboard for Upwork, WhatsApp, or Email.
+          </p>
+
+          <form id="scope-form" class="mt-8 space-y-5" novalidate>
+            <div>
+              <label for="project-lane" class="block font-mono text-xs uppercase tracking-wider text-white/75 mb-2">Project Lane *</label>
+              <select id="project-lane" required class="w-full bg-white/10 border border-white/20 text-white rounded-xl px-4 py-3 min-h-[48px] text-sm font-sans">
+                <option value="" class="text-obsidian">Choose a project lane...</option>
+                <option value="Service SaaS" class="text-obsidian">Service SaaS / Calculator Web App</option>
+                <option value="Resorts & Rentals" class="text-obsidian">Direct-Booking Resort / Airbnb Site</option>
+                <option value="LGU & Civic" class="text-obsidian">LGU / Civic Transparency Portal</option>
+              </select>
+              <p id="lane-err" class="hidden text-xs text-[#FF8A9E] mt-1.5 font-mono">Please choose a project lane.</p>
+            </div>
+
+            <div>
+              <label for="business-name" class="block font-mono text-xs uppercase tracking-wider text-white/75 mb-2">Business / Organization Name *</label>
+              <input id="business-name" type="text" required placeholder="e.g., Westbrook Remodeling or Villa Solaria" class="w-full bg-white/10 border border-white/20 text-white placeholder:text-white/40 rounded-xl px-4 py-3 min-h-[48px] text-sm font-sans" />
+              <p id="biz-err" class="hidden text-xs text-[#FF8A9E] mt-1.5 font-mono">Please enter your business or project name.</p>
+            </div>
+
+            <div>
+              <label for="timeline" class="block font-mono text-xs uppercase tracking-wider text-white/75 mb-2">Preferred Timeline</label>
+              <input id="timeline" type="text" placeholder="e.g., 3–5 day sprint, this month" class="w-full bg-white/10 border border-white/20 text-white placeholder:text-white/40 rounded-xl px-4 py-3 min-h-[48px] text-sm font-sans" />
+            </div>
+
+            <button type="submit" class="w-full bg-accent hover:bg-crimson text-white font-sans font-bold text-base py-4 min-h-[52px] rounded-full shadow-lg shadow-accent/30 transition">
+              Generate &amp; Copy Launch Brief →
+            </button>
+          </form>
+
+          <div id="form-result" class="hidden mt-6 bg-black/40 border border-white/20 rounded-2xl p-5 font-mono text-xs text-paper/90 whitespace-pre-wrap"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-obsidian/15 py-10 pb-28 text-center px-5">
+    <p class="font-serif text-xl font-semibold text-obsidian">G. Studio</p>
+    <p class="font-mono text-xs text-muted mt-2">
+      Founded by Geoff G. • Product Designer &amp; Interactive Front-End Builder • ©2026
+    </p>
+  </footer>
+
+  <!-- FLOATING BOTTOM AWWWARDS DOCK -->
+  <nav id="bottom-dock" aria-label="Floating dock navigation">
+    <a href="#hero" class="font-serif font-semibold text-base text-white px-2.5 border-r border-white/20 mr-0.5">G.</a>
+    <a href="#flagships" class="dock-link active" data-dock="flagships">Work</a>
+    <a href="#archive" class="dock-link" data-dock="archive">Archive</a>
+    <a href="#maths" class="dock-link" data-dock="maths">Maths</a>
+    <a href="#process" class="dock-link hidden sm:inline-block" data-dock="process">Process</a>
+    <a href="#launch" class="dock-cta" data-dock="launch">Book →</a>
+  </nav>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-18 right-5 z-[95] bg-obsidian text-white border border-white/20 font-mono text-xs px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <!-- 20-SECOND CASE STUDY MODAL -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1" class="hidden fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="relative bg-paper text-obsidian rounded-3xl max-w-4xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-obsidian/15 p-6 sm:p-9">
+      <button id="modal-close" type="button" aria-label="Close modal" class="sticky float-right top-0 bg-obsidian text-white w-10 h-10 rounded-full flex items-center justify-center font-bold hover:bg-accent transition">✕</button>
+
+      <p id="modal-meta" class="font-mono text-xs uppercase tracking-widest text-muted"></p>
+      <h3 id="modal-title" class="font-sans font-extrabold text-3xl sm:text-4xl tracking-tight text-obsidian mt-1"></h3>
+
+      <div id="modal-swatch" class="flex items-center gap-2.5 mt-4"></div>
+      <div id="modal-fonts" class="font-mono text-xs text-muted mt-3 flex flex-wrap gap-x-5 gap-y-1"></div>
+
+      <div id="modal-desc" class="grid sm:grid-cols-2 gap-4 mt-7"></div>
+
+      <!-- 5 Visual Gallery Slots -->
+      <div class="mt-7">
+        <p class="font-mono text-xs uppercase tracking-widest text-muted mb-3">5 Portfolio Screen Captures (Laptop + Mobile)</p>
+        <div id="modal-visuals" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-obsidian/15 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <span class="font-serif italic text-base text-muted">Want a customized version launched in 3–5 days?</span>
+        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-accent hover:bg-crimson text-white font-sans font-bold text-sm px-6 py-3.5 min-h-[46px] rounded-full transition">
+          Try Live in 10 Seconds ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETE INTERACTIVE ENGINE -->
+  <script>
+    /* ================================================================
+     * EASY PHONE-EDITABLE CONFIG — PASTE YOUR LIVE URLS & IMAGE LINKS HERE
+     * ================================================================ */
+    const STUDIO_CONFIG = {
+      brandName: "G. Studio",
+      studioBuildCost: 1200, // Estimated one-time build for ROI chart comparison
+      projects: [
+        {
+          id: "buildquote",
+          flagship: true,
+          number: "01/10",
+          title: "BuildQuote",
+          category: "Service SaaS",
+          tagline: "Turn messy spreadsheets into *protected* profit margins.",
+          metric: "18% → 24% live markup • $285 overrun alert • 42-item PDF",
+          palette: { bg: "#151716", glow: "#FF3B1F", mid: "#23252B", accent: "#F21D44" },
+          fonts: "Space Grotesk • Inter • JetBrains Mono",
+          caseStudy: {
+            what: "Construction estimating & job-costing app built for renovation contractors.",
+            problem: "Spreadsheets and retyped proposals caused silent rate drift and unnoticed trade overruns.",
+            role: "Solo UI/UX Product Designer & Interactive Front-End Builder.",
+            challenge: "Fitting 42 editable line items, live markup math, and overrun alerts cleanly onto 390px phones.",
+            impact: "Instant margin visibility, 5.23:1 WCAG AA CTA contrast, and 3-page client-ready PDF quotes."
+          },
+          liveDemo: "https://paste.page", // <-- Replace with your live BuildQuote URL
+          visuals: ["", "", "", "", ""] // <-- Paste your 5 BuildQuote PNG URLs here
+        },
+        {
+          id: "batchcraft",
+          flagship: true,
+          number: "02/10",
+          title: "BatchCraft",
+          category: "Service SaaS",
+          tagline: "Plan every healthy batch with *margin* & macro clarity.",
+          metric: "3x live scaling • $26.81 profit • 47.3% combo • 20-SKU list",
+          palette: { bg: "#1E331A", glow: "#496333", mid: "#C94A29", accent: "#F21D44" },
+          fonts: "Source Serif 4 • Plus Jakarta Sans • JetBrains Mono",
+          caseStudy: {
+            what: "Healthy food production planning, macro tracking, and recipe costing studio.",
+            problem: "Kitchen founders struggled to scale recipes and protect food-cost targets inside static sheets.",
+            role: "Solo UI/UX Designer & Front-End Builder.",
+            challenge: "Keeping live 1x–5x scaling, combo pairing, and negative-margin alerts effortless on mobile.",
+            impact: "Unified recipe costing, zero-waste weekly scheduling, and 1-click consolidated shopping lists."
+          },
+          liveDemo: "https://paste.page", // <-- Replace with your live BatchCraft URL
+          visuals: ["", "", "", "", ""]
+        },
+        {
+          id: "bantay",
+          flagship: true,
+          number: "03/10",
+          title: "Project BANTAY",
+          category: "LGU & Civic",
+          tagline: "Newsroom-grade civic *transparency* built for citizens.",
+          metric: "Top 1 Winner • Los Baños Legislative Awards • 4-stage tracker",
+          palette: { bg: "#0A0C0B", glow: "#3B4428", mid: "#EEF2F4", accent: "#F21D44" },
+          fonts: "Newsreader • Inter",
+          caseStudy: {
+            what: "Batong Malake Legislative Portal featuring searchable ordinances and plain-language Civic Explainers.",
+            problem: "Local legislation was trapped in unreadable scanned PDFs and physical binders.",
+            role: "Lead Civic Product Designer & Front-End Architect.",
+            challenge: "Designing newsroom credibility that remains effortlessly readable for senior residents on phones.",
+            impact: "Won Top 1 & Best Innovation at the Inaugural Los Baños Legislative Awards."
+          },
+          liveDemo: "https://paste.page",
+          visuals: ["", "", "", "", ""]
+        },
+        {
+          id: "laundrylane",
+          flagship: false,
+          number: "04/10",
+          title: "LaundryLane",
+          category: "Service SaaS",
+          tagline: "Pickup booking synced live to the *owner* kanban board.",
+          metric: "Customer tracker ↔ Owner kanban • WhatsApp alerts",
+          palette: { bg: "#3F467A", glow: "#243D22", mid: "#EAE3D8", accent: "#F21D44" },
+          fonts: "Caveat • Plus Jakarta Sans",
+          caseStudy: {
+            what: "Dual-view laundry pickup booking, order tracking, and shop operations dashboard.",
+            problem: "Missed pickups and repetitive 'Is it ready?' chats cost neighborhood shops repeat customers.",
+            role: "Solo Product Designer & Front-End Builder.",
+            challenge: "Connecting customer booking directly to a thumb-friendly mobile kanban workflow.",
+            impact: "Live 4-stage tracking (Picked Up → Washing → Ready → Delivered) with instant alert previews."
+          },
+          liveDemo: "https://paste.page",
+          visuals: ["", "", "", "", ""]
+        },
+        {
+          id: "membercircle",
+          flagship: false,
+          number: "05/10",
+          title: "MemberCircle",
+          category: "Service SaaS",
+          tagline: "Digital member passes & *kiosk* check-ins in concert.",
+          metric: "Kinetic yellow ID pass • Live MRR • Renewal alerts",
+          palette: { bg: "#111413", glow: "#F58220", mid: "#E9EC3B", accent: "#F21D44" },
+          fonts: "Archivo • Inter",
+          caseStudy: {
+            what: "Swiss-modern membership & subscription manager for gyms, studios, and clubs.",
+            problem: "Studio owners lost recurring revenue to forgotten renewals and chaotic front-desk spreadsheets.",
+            role: "Solo UI/UX Designer & Front-End Builder.",
+            challenge: "High-speed front-desk check-in states (Active / Expiring / Lapsed) with strict WCAG contrast.",
+            impact: "Clear member pass verification, 1-click renewal reminders, and live MRR updates."
+          },
+          liveDemo: "https://paste.page",
+          visuals: ["", "", "", "", ""]
+        },
+        {
+          id: "atelierbook",
+          flagship: false,
+          number: "06/10",
+          title: "AtelierBook",
+          category: "Service SaaS",
+          tagline: "Bespoke appointment booking with *editorial* restraint.",
+          metric: "Lookbook booking • Specialist slots • Deposit confirmation",
+          palette: { bg: "#110E0E", glow: "#9C1F22", mid: "#F4F2EE", accent: "#F21D44" },
+          fonts: "Playfair Display • Plus Jakarta Sans • JetBrains Mono",
+          caseStudy: {
+            what: "Luxury consultation & appointment studio for tailors, bridal ateliers, salons, and clinics.",
+            problem: "High-end studios lost bookings to slow Instagram DMs or generic, off-brand forms.",
+            role: "Solo Product Designer & Front-End Builder.",
+            challenge: "Capturing intake/measurement notes and deposit clarity without losing gallery calm.",
+            impact: "Faster confirmed bookings, fewer no-shows, and a unified client dossier view."
+          },
+          liveDemo: "https://paste.page",
+          visuals: ["", "", "", "", ""]
+        },
+        {
+          id: "staydirect",
+          flagship: false,
+          number: "07/10",
+          title: "StayDirect",
+          category: "Resorts & Rentals",
+          tagline: "Keep the 15% OTA fee—book guests *directly*.",
+          metric: "Live savings calculator • 8 property moods • WhatsApp flow",
+          palette: { bg: "#214461", glow: "#C49674", mid: "#F7F4EE", accent: "#F02348" },
+          fonts: "Playfair Display • Plus Jakarta Sans",
+          caseStudy: {
+            what: "Editorial direct-booking site for Airbnb & vacation-rental hosts worldwide.",
+            problem: "Hosts and guests lose 14%–18% per stay to platform commissions.",
+            role: "Solo Product Designer & Front-End Builder.",
+            challenge: "Making direct savings unmistakable on mobile while supporting 8 distinct property moods.",
+            impact: "Live 'You Save vs. Platform Fees' math paired with pre-filled WhatsApp booking requests."
+          },
+          liveDemo: "https://paste.page",
+          visuals: ["", "", "", "", ""]
+        },
+        {
+          id: "resortpreviewph",
+          flagship: false,
+          number: "08/10",
+          title: "Resort Preview PH",
+          category: "Resorts & Rentals",
+          tagline: "Turn 'HM po?' chats into *verified* pool bookings.",
+          metric: "Weekday/Weekend ₱ rates • Messenger script • Anti-Scam GCash",
+          palette: { bg: "#0D3454", glow: "#F4C430", mid: "#007DFE", accent: "#F02348" },
+          fonts: "Montserrat • Inter",
+          caseStudy: {
+            what: "Mobile-first booking site for Pansol, Laguna, and Batangas private pool resorts.",
+            problem: "Owners drown in repetitive rate questions while guests fear widespread Facebook booking scams.",
+            role: "Solo Product Designer & Front-End Builder.",
+            challenge: "Combining vibrant family-getaway appeal with an unmistakable Official GCash Anti-Scam notice.",
+            impact: "Pre-filled 3-step Messenger bookings with auto-calculated excess-pax Peso totals."
+          },
+          liveDemo: "https://paste.page",
+          visuals: ["", "", "", "", ""]
+        },
+        {
+          id: "digicitcha",
+          flagship: false,
+          number: "09/10",
+          title: "Digital Citizen's Charter",
+          category: "LGU & Civic",
+          tagline: "Every barangay service—*clear* for every generation.",
+          metric: "EN/Tagalog toggle • A+ Senior text • Printable QR checklist",
+          palette: { bg: "#0D436D", glow: "#1C4424", mid: "#FFE600", accent: "#F21D44" },
+          fonts: "Plus Jakarta Sans • Inter (18px+)",
+          caseStudy: {
+            what: "Bilingual public-service directory for Barangay Batong Malake's Citizen's Charter.",
+            problem: "Residents wasted trips due to unclear documentary requirements and tiny wall posters.",
+            role: "Solo Accessibility & Civic UX Builder.",
+            challenge: "Engineering 48px+ tap targets and genuine Tagalog/English checklists for senior citizens.",
+            impact: "Self-service printable checklists, window QR access, and integrated SALIGAN community news."
+          },
+          liveDemo: "https://paste.page",
+          visuals: ["", "", "", "", ""]
+        },
+        {
+          id: "kpquest",
+          flagship: false,
+          number: "10/10",
+          title: "KP Quest",
+          category: "LGU & Civic",
+          tagline: "Master barangay justice through *interactive* play.",
+          metric: "10-level Taglish map • KP Form 7 deadline calculator",
+          palette: { bg: "#465357", glow: "#D9783E", mid: "#E5A000", accent: "#E01E42" },
+          fonts: "Playfair Display • DM Sans",
+          caseStudy: {
+            what: "Offline-first play-to-learn training app & legal timeline simulator for Katarungang Pambarangay.",
+            problem: "Strict 15-day statutory mediation & conciliation deadlines are difficult to track manually.",
+            role: "Solo Gamification UX Designer & Front-End Builder.",
+            challenge: "Balancing game-like motivation with official RA 7160 legal accuracy for senior Lupon officials.",
+            impact: "Interactive dilemmas, Oo/Hindi KP Gabay, auto-deadline calculator, and shareable certificate."
+          },
+          liveDemo: "https://paste.page",
+          visuals: ["", "", "", "", ""]
+        }
+      ]
+    };
+
+    /* Format *keyword* in crimson accent */
+    function formatTagline(text, accent) {
+      return text.replace(/\*(.*?)\*/g, `<span style="color:${accent};font-weight:600;">$1</span>`);
+    }
+
+    function createSwatch(hex, isLight = false) {
+      const s = document.createElement("span");
+      s.className = "swatch" + (isLight ? " swatch-light" : "");
+      s.style.backgroundColor = hex;
+      s.title = hex;
+      return s;
+    }
+
+    /* Render Bespoke Textured Poster Card */
+    function createPosterCard(proj, isFlagship) {
+      const p = proj.palette;
+      const card = document.createElement("article");
+      card.className = `poster-card rounded-3xl p-6 sm:p-7 text-white flex flex-col justify-between ${isFlagship ? "min-h-[410px]" : "min-h-[340px]"}`;
+      card.style.background = `
+        radial-gradient(circle at 82% 24%, ${p.glow}B8 0%, transparent 56%),
+        radial-gradient(circle at 18% 88%, ${p.mid}44 0%, transparent 52%),
+        linear-gradient(155deg, ${p.bg} 0%, #0A0C0B 100%)
+      `;
+
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between font-mono text-[11px] tracking-widest text-white/65 border-b border-white/15 pb-3">
+            <span>©2026 • ${proj.category.toUpperCase()}</span>
+            <span>${proj.number}</span>
+          </div>
+          <h3 class="font-sans font-extrabold ${isFlagship ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"} tracking-[-0.03em] text-white mt-6 leading-none">
+            ${proj.title}
+          </h3>
+          <p class="font-serif italic ${isFlagship ? "text-2xl" : "text-xl"} text-white/95 mt-3 leading-snug">
+            ${formatTagline(proj.tagline, p.accent)}
+          </p>
+          <p class="font-mono text-[11px] text-white/75 mt-4 bg-black/35 border border-white/15 rounded-lg px-3 py-2 inline-block">
+            ${proj.metric}
+          </p>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 swatch-host"></div>
+          <div class="flex items-center gap-4 text-xs sm:text-sm font-sans font-bold">
+            <button type="button" data-open="${proj.id}" class="underline underline-offset-4 hover:text-accent transition min-h-[44px] px-1">
+              20-Sec Story →
+            </button>
+            <a href="${proj.liveDemo}" target="_blank" rel="noopener noreferrer" class="bg-white/15 hover:bg-accent text-white px-3.5 py-2 rounded-full transition min-h-[40px] inline-flex items-center">
+              Live ↗
+            </a>
+          </div>
+        </div>
+      `;
+
+      const swatchHost = card.querySelector(".swatch-host");
+      [p.bg, p.glow, p.mid, p.accent].forEach(hex => swatchHost.appendChild(createSwatch(hex)));
+      card.querySelector(`[data-open="${proj.id}"]`).addEventListener("click", () => openModal(proj.id));
+      return card;
+    }
+
+    function renderFlagships() {
+      const grid = document.getElementById("flagship-grid");
+      grid.innerHTML = "";
+      STUDIO_CONFIG.projects.filter(p => p.flagship).forEach(proj => {
+        grid.appendChild(createPosterCard(proj, true));
+      });
+    }
+
+    let currentFilter = "all";
+    function renderArchive() {
+      const grid = document.getElementById("archive-grid");
+      const empty = document.getElementById("empty-search-message");
+      const q = document.getElementById("archive-search").value.trim().toLowerCase();
+
+      const items = STUDIO_CONFIG.projects.filter(p => {
+        if (p.flagship) return false;
+        const catOk = currentFilter === "all" || p.category === currentFilter;
+        const textOk = !q || p.title.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      grid.innerHTML = "";
+      if (items.length === 0) {
+        empty.classList.remove("hidden");
+      } else {
+        empty.classList.add("hidden");
+        items.forEach(proj => grid.appendChild(createPosterCard(proj, false)));
+      }
+    }
+
+    /* Filter & Search Events */
+    const tabs = document.querySelectorAll(".archive-tab");
+    const searchInput = document.getElementById("archive-search");
+    const resetBtn = document.getElementById("reset-search");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => {
+          t.setAttribute("aria-selected", "false");
+          t.className = "archive-tab bg-white/80 text-obsidian border border-obsidian/15 hover:border-obsidian font-sans font-semibold text-xs sm:text-sm px-4 py-2.5 min-h-[44px] rounded-full transition";
+        });
+        tab.setAttribute("aria-selected", "true");
+        tab.className = "archive-tab bg-obsidian text-white font-sans font-semibold text-xs sm:text-sm px-4 py-2.5 min-h-[44px] rounded-full transition";
+        currentFilter = tab.dataset.filter;
+        renderArchive();
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      resetBtn.classList.toggle("hidden", !searchInput.value.trim());
+      renderArchive();
+    });
+
+    function resetArchiveFilters() {
+      searchInput.value = "";
+      resetBtn.classList.add("hidden");
+      tabs[0].click();
+    }
+    resetBtn.addEventListener("click", resetArchiveFilters);
+    document.getElementById("empty-reset").addEventListener("click", resetArchiveFilters);
+
+    /* Accessible 20-Second Case Study Modal */
+    const modalOverlay = document.getElementById("modal-overlay");
+    function openModal(id) {
+      const proj = STUDIO_CONFIG.projects.find(p => p.id === id);
+      if (!proj) return;
+
+      document.getElementById("modal-meta").textContent = `${proj.number} • ${proj.category}`;
+      document.getElementById("modal-title").textContent = proj.title;
+
+      const swatchEl = document.getElementById("modal-swatch");
+      swatchEl.innerHTML = "";
+      Object.values(proj.palette).forEach(hex => {
+        const wrap = document.createElement("span");
+        wrap.className = "inline-flex items-center gap-1.5 bg-white border border-obsidian/10 rounded-full px-2.5 py-1 font-mono text-[11px]";
+        wrap.appendChild(createSwatch(hex, true));
+        wrap.appendChild(document.createTextNode(hex));
+        swatchEl.appendChild(wrap);
+      });
+
+      document.getElementById("modal-fonts").textContent = `Typography: ${proj.fonts}`;
+
+      const cs = proj.caseStudy;
+      const descEl = document.getElementById("modal-desc");
+      descEl.innerHTML = [
+        ["01. What is it?", cs.what],
+        ["02. Problem Solved", cs.problem],
+        ["03. My Exact Role", cs.role],
+        ["04. Hardest UX / Engineering Decision", cs.challenge],
+        ["05. Outcome & Business Impact", cs.impact]
+      ].map(([label, val]) => `
+        <div class="bg-white border border-obsidian/10 rounded-2xl p-4">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">${label}</p>
+          <p class="font-sans text-sm text-obsidian mt-1.5 leading-relaxed">${val}</p>
+        </div>
+      `).join("");
+
+      const visualsEl = document.getElementById("modal-visuals");
+      const slideNames = ["01 Hero Pairing", "02 Core Engine", "03 Mobile Suite", "04 Edge States", "05 Style Lock"];
+      visualsEl.innerHTML = proj.visuals.map((src, i) => {
+        if (src) {
+          return `<img src="${src}" alt="${proj.title} ${slideNames[i]}" class="w-full aspect-[16/10] object-cover rounded-xl border border-obsidian/15" />`;
+        }
+        return `
+          <div class="aspect-[16/10] rounded-xl p-4 flex flex-col justify-between text-white border border-white/15" style="background: radial-gradient(circle at 80% 25%, ${proj.palette.glow}99, transparent 60%), ${proj.palette.bg};">
+            <span class="font-mono text-[10px] opacity-70">${proj.title.toUpperCase()} • 0${i + 1}/05</span>
+            <span class="font-serif italic text-lg">${slideNames[i]}</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("modal-live-link").href = proj.liveDemo;
+      modalOverlay.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      modalOverlay.focus();
+    }
+
+    function closeModal() {
+      modalOverlay.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", e => { if (e.target === modalOverlay) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    /* Hero Button Smooth Scroll */
+    document.getElementById("btn-book-launch").addEventListener("click", () => {
+      document.getElementById("launch").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("btn-test-live").addEventListener("click", () => {
+      document.getElementById("flagships").scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* Animated Dual-Line SVG ROI Chart */
+    const slider = document.getElementById("roi-slider");
+    const chartSvg = document.getElementById("roi-chart");
+
+    function drawRoiChart(monthly) {
+      const W = 680, H = 260, padX = 48, padY = 26;
+      const buildCost = STUDIO_CONFIG.studioBuildCost;
+      const yearlyLoss = monthly * 12;
+      const maxY = Math.max(yearlyLoss, buildCost * 2) * 1.12;
+      const x = m => padX + ((W - padX * 1.5) / 11) * m;
+      const y = val => H - padY - (val / maxY) * (H - padY * 2);
+
+      let grid = "";
+      for (let i = 0; i <= 4; i++) {
+        const gy = padY + ((H - padY * 2) / 4) * i;
+        grid += `<line x1="${padX}" y1="${gy}" x2="${W - 24}" y2="${gy}" stroke="#141414" stroke-opacity="0.08" stroke-dasharray="4 6"/>`;
+      }
+
+      const lossPts = Array.from({ length: 12 }, (_, i) => `${x(i).toFixed(1)},${y(monthly * (i + 1)).toFixed(1)}`).join(" ");
+      const studioPts = Array.from({ length: 12 }, (_, i) => `${x(i).toFixed(1)},${y(buildCost).toFixed(1)}`).join(" ");
+      const monthLabels = [1, 3, 6, 9, 12].map(m => `<text x="${x(m - 1)}" y="${H - 6}" text-anchor="middle" fill="#525252" font-size="11" font-family="JetBrains Mono">M${m}</text>`).join("");
+
+      chartSvg.innerHTML = `
+        ${grid}
+        <polyline points="${studioPts}" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="6 4"/>
+        <polyline points="${lossPts}" fill="none" stroke="#F21D44" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${x(11)}" cy="${y(yearlyLoss)}" r="6" fill="#F21D44"/>
+        <circle cx="${x(11)}" cy="${y(buildCost)}" r="5" fill="#141414"/>
+        <text x="${x(11) - 8}" y="${y(yearlyLoss) - 12}" text-anchor="end" fill="#F21D44" font-size="12" font-weight="600" font-family="JetBrains Mono">$${yearlyLoss.toLocaleString()}</text>
+        <text x="${x(11) - 8}" y="${y(buildCost) - 10}" text-anchor="end" fill="#141414" font-size="12" font-weight="600" font-family="JetBrains Mono">$${buildCost.toLocaleString()}</text>
+        ${monthLabels}
+      `;
+
+      document.getElementById("slider-readout").textContent = `$${monthly.toLocaleString()} / mo`;
+      document.getElementById("fees-yearly").textContent = `$${yearlyLoss.toLocaleString()}`;
+      document.getElementById("studio-onetime").textContent = `$${buildCost.toLocaleString()}`;
+      document.getElementById("roi-saving").textContent = `$${Math.max(0, yearlyLoss - buildCost).toLocaleString()}`;
+    }
+
+    slider.addEventListener("input", () => drawRoiChart(Number(slider.value)));
+
+    /* Scroll Reveals + Animated Counters + Subtle Parallax + Active Scrollspy */
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal-el").forEach(el => revealObserver.observe(el));
+
+    let counted = false;
+    function runCounters() {
+      if (counted) return;
+      counted = true;
+      document.querySelectorAll(".counter-num").forEach(el => {
+        const target = Number(el.dataset.target);
+        const prefix = el.dataset.prefix || "";
+        const suffix = el.dataset.suffix || "";
+        let start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          const p = Math.min((ts - start) / 900, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = prefix + Math.round(eased * target) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+    runCounters();
+
+    const sectionIds = ["hero", "flagships", "archive", "maths", "process", "launch"];
+    const heroGlow = document.getElementById("hero-glow");
+    let ticking = false;
+
+    function onScrollUpdate() {
+      const y = window.scrollY;
+      if (heroGlow && y < 900) {
+        heroGlow.style.transform = `translate3d(0, ${(y * 0.18).toFixed(1)}px, 0)`;
+      }
+
+      let activeId = "hero";
+      sectionIds.forEach(id => {
+        const sec = document.getElementById(id);
+        if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.42) activeId = id;
+      });
+
+      document.querySelectorAll("#left-rail a").forEach(a => a.classList.toggle("active", a.dataset.section === activeId));
+      document.querySelectorAll("#bottom-dock [data-dock]").forEach(a => a.classList.toggle("active", a.dataset.dock === activeId));
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(onScrollUpdate);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    /* Scope Form Validation + Clipboard Toast */
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      toastEl.textContent = msg;
+      toastEl.style.opacity = "1";
+      toastTimer = setTimeout(() => { toastEl.style.opacity = "0"; }, 3200);
+    }
+
+    document.getElementById("scope-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const lane = document.getElementById("project-lane").value;
+      const biz = document.getElementById("business-name").value.trim();
+      const timeline = document.getElementById("timeline").value.trim() || "3–5 Day Launch Sprint";
+
+      document.getElementById("lane-err").classList.toggle("hidden", !!lane);
+      document.getElementById("biz-err").classList.toggle("hidden", !!biz);
+      if (!lane || !biz) return;
+
+      const brief = `G. STUDIO — LAUNCH INQUIRY\nLane: ${lane}\nBusiness: ${biz}\nTimeline: ${timeline}\n\nHi Geoff G., I'd like to discuss a 3–5 day custom launch with G. Studio.`;
+      const res = document.getElementById("form-result");
+      res.textContent = brief;
+      res.classList.remove("hidden");
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(brief).then(() => showToast("Launch brief copied to clipboard!")).catch(() => showToast("Brief generated below!"));
+      } else {
+        showToast("Brief generated below!");
+      }
+    });
+
+    /* Init */
+    renderFlagships();
+    renderArchive();
+    drawRoiChart(Number(slider.value));
+    onScrollUpdate();
+  </script>
+</body>
+</html>
